@@ -1,0 +1,19 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: Mux.hdl
+/** 
+ * Multiplexor:
+ * if (sel = 0) out = a, else out = b
+ */
+CHIP Mux {
+    IN a, b, sel;
+    OUT out;
+
+    PARTS:
+    //// Replace this comment with your code.
+    Not(in=sel , out=notsel );
+    And(a=a , b=notsel , out=ais1 );
+    And(a=sel , b=b , out=bis1 );
+    Or(a=ais1 , b=bis1 , out=out );
+}
