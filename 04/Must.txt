@@ -1,0 +1,9 @@
+R2 = 0
+
+loop:
+    count = count + 1
+    if count = R1 goto SAVE
+    R2 = R2 + R0
+    goto loop
+
+END:

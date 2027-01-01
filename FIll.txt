@@ -1,0 +1,22 @@
+LOOP:
+    if KBD=0 goto WHITE:
+
+    If KBD!=0 goto BLACK:
+
+    WHITE:
+
+    //画面全部塗る命令
+    BLACK:
+        R0 = 0
+        LOOP2:
+        SCREEN + R0 = 32767
+        R0 = R0 +1
+        if R0 < 8191 goto LOOP2:
+        If R0 >= 8191 goto LOOP: 
+
+    WHITE:
+        R0 = 0
+        LOOP3:
+        SCREEN + R0 = 0
+        if R0 < 8191 goto LOOP3:
+        If R0 >= 8191 goto LOOP:
